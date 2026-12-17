@@ -6,7 +6,7 @@ Four hands-on robotics projects with a TurtleBot3 in Gazebo simulation, using **
 |-----------|------|----------------|
 | [Motion Control](motion_control) | Drive a square with 1 m sides | `/cmd_vel` Twist commands, open-loop vs closed-loop control, `/odom`, quaternion → Euler |
 | [Reactive Behaviours](reactive_behaviours) | Explore safely with reactive behaviours | LiDAR `LaserScan`, obstacle avoidance, wall following, random walk, finite state machine |
-| [ArUco Perception](aruco_perception) | Navigate by reading ArUco marker signs | OpenCV ArUco detection, camera pose estimation, marker confirmation, rosbag2 plotting |
+| [ArUco Perception](aruco_perception) | Traverse a maze by reading ArUco marker signs | OpenCV ArUco detection, camera pose estimation, marker confirmation, rosbag2 plotting |
 | [Autonomous Treasure Hunt](treasure_hunt) | Autonomously find, localise and approach treasures in 5 minutes | Nav2 action client, TF2, zone-based exploration, RViz2 markers, evaluation tooling |
 
 ## Repository structure
