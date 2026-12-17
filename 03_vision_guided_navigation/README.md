@@ -1,6 +1,6 @@
 # Vision-Guided Navigation
 
-**Goal:** guide a robot through a maze using visual information. The maze contains ArUco fiducial markers that act as road signs. The robot detects them with its camera, estimates their 3D position from the known marker size and the calibrated camera, and changes its behaviour to follow them. When no marker is in view, it falls back on wall following, obstacle avoidance and random walk. No positions or movements are hard-coded.
+**Goal:** guide a robot through a maze using visual information. The maze contains ArUco fiducial markers that act as road signs. The robot detects them with its camera, estimates their 3D position from the known marker size and the calibrated camera, and changes its behavior to follow them. When no marker is in view, it falls back on wall following, obstacle avoidance and random walk. No positions or movements are hard-coded.
 
 | Marker ID | Command |
 |-----------|---------|
@@ -19,4 +19,4 @@ For markers 1–3 the robot first approaches the sign, performs the command at a
 | `graphing.py` | Reads a recorded rosbag2 file and plots the commanded linear and angular velocity over time |
 | `obstacle_avoidance.py`, `wall_following.py`, `random_walk.py` | Reactive behaviors reused from the LiDAR reactive navigation project |
 
-**Skills:** OpenCV image processing, ROS 2 `CompressedImage` and `CameraInfo` messages, fiducial-marker pose estimation, and vision-driven behaviour switching.
+**Skills:** OpenCV image processing, ROS 2 `CompressedImage` and `CameraInfo` messages, fiducial-marker pose estimation, and vision-driven behavior switching.
