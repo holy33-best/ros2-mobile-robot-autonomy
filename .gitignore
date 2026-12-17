@@ -4,5 +4,3 @@ log/
 __pycache__/
 *.pyc
 .DS_Store
-evaluation/
-bag_files/

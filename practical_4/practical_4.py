@@ -1,11 +1,12 @@
-# How to run (ROS 2 Humble, TurtleBot3 simulation):
-#   1. Launch a TurtleBot3 Gazebo world that contains ArUco-marked treasures.
-#   2. Launch Nav2 with the matching map:
-#        ros2 launch turtlebot3_navigation2 navigation2.launch.py use_sim_time:=True map:=<path/to/map.yaml>
-#   3. If the camera only publishes raw images, republish a compressed stream:
-#        ros2 run image_transport republish raw compressed --ros-args \
-#          -r in:=/camera_depth/image_raw -r out/compressed:=/camera_depth/image_raw/compressed
-#   4. ros2 run treasure_hunt treasure_hunt
+# How to run:
+# Gazebo: launch a TurtleBot3 world that contains the ArUco markers, e.g.
+#   ros2 launch <world_package> <world>.launch.py
+# Nav2: ros2 launch turtlebot3_navigation2 navigation2.launch.py use_sim_time:=True map:=<path/to/map.yaml>
+# ImageSubscriber:
+# ros2 run image_transport republish raw compressed \
+#   --ros-args \
+#   -r in:=/camera_depth/image_raw \
+#   -r out/compressed:=/camera_depth/image_raw/compressed
 
 import math
 import rclpy
@@ -42,10 +43,10 @@ APPROACH_DIST = 0.5
 
 EXPLORATION_TIMEOUT = 20.0 # So that it doesn't get stuck trying to get to a hard viewpoint
 
-class TreasureHuntController(Node):
+class Practical4(Node):
 
     def __init__(self):
-        super().__init__('treasure_hunt')
+        super().__init__('practical_4')
 
         # Navigation and mission state.
         self.navigation = Navigation(self)
@@ -116,7 +117,7 @@ class TreasureHuntController(Node):
         self.telemetry = Telemetry(self)
         self.telemetry_timer = self.create_timer(0.5, self.telemetry.publish)
 
-        self.get_logger().info("Treasure hunt controller initialised.")
+        self.get_logger().info("Practical 4 controller initialised.")
         
     def get_configuration(self):
         exploration_parameters = [
@@ -421,7 +422,7 @@ from rclpy.signals import SignalHandlerOptions
 def main(args=None):
     rclpy.init(args=args, signal_handler_options=SignalHandlerOptions.NO)
 
-    mt = TreasureHuntController()
+    mt = Practical4()
     stop_requested = False
 
     def request_stop(signum, frame):

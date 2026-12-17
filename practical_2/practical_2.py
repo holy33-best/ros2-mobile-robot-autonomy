@@ -15,10 +15,10 @@ from .obstacle_avoidance import ObstacleAvoidance
 from rclpy.qos import QoSProfile, ReliabilityPolicy
 
 # This python script will be the main control script later.
-class ReactiveController(Node):
+class Practical2(Node):
 
     def __init__(self):
-        super().__init__('reactive_controller')
+        super().__init__('practical_2_node')
         
         self.random_walk = RandomWalk()
         self.wall_following = WallFollowing()
@@ -84,7 +84,7 @@ class ReactiveController(Node):
         
         
     def quat_to_euler(self, q):
-        # Helper for converting the odometry quaternion to yaw
+        # Helper function from Practical 1 for angle orientation
         yaw = math.atan2(2.0 * (q.w * q.z + q.x * q.y), 1 - 2 * (q.y**2 + q.z**2))
         return yaw
     
@@ -295,7 +295,7 @@ class ReactiveController(Node):
 def main(args=None):
     rclpy.init(args=args)
 
-    mt = ReactiveController()
+    mt = Practical2()
 
     rclpy.spin(mt)
 

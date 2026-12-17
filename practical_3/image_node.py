@@ -91,7 +91,7 @@ class ImageSubscriber(Node):
         cv2.waitKey(1)
     
     
-# Camera detection helper for the marker-guided controller
+# Camera detection helper for the main Practical 3 node
 class ArucoVision:
     def __init__(self, node):
         self.node = node

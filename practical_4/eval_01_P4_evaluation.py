@@ -2,7 +2,7 @@
 """
 Evaluation Runner
 
-Runs the treasure hunt controller alongside live monitoring and optional rosbag2 recording. 
+This will runs the Practical 4 controller alongside live monitoring and optional rosbag2 recording. 
 Finalises and saves evaluation data upon mission termination.
 """
 
@@ -43,7 +43,7 @@ def main():
     # Evaluation arguments.
     parser = argparse.ArgumentParser()
 
-    parser.add_argument('--output', type=Path, default=Path('evaluation'))
+    parser.add_argument('--output', type=Path, default=Path('/home/ros2_ws/src/practical_4/evaluation'))
     parser.add_argument('--headless', action='store_true')
     parser.add_argument('--bag', action='store_true')
     parser.add_argument('--no-animation', action='store_true')
@@ -102,7 +102,7 @@ def main():
 
             # Live monitoring.
             monitor = launch(
-                ['ros2', 'run', 'treasure_hunt', 'monitoring', str(folder)]
+                ['ros2', 'run', 'practical_4', 'monitoring', str(folder)]
                 + (['--headless'] if args.headless else [])
             )
             # Optional rosbag2 recording.
@@ -130,8 +130,8 @@ def main():
             if monitor.poll() is not None:
                 raise RuntimeError('Monitor exited during startup')
 
-            # Start the treasure hunt controller.
-            controller = launch(['ros2', 'run', 'treasure_hunt', 'treasure_hunt'])
+            # Start the Practical 4 controller.
+            controller = launch(['ros2', 'run', 'practical_4', 'practical_4'])
 
             # Monitor the mission until completion or process termination.
             while controller.poll() is None and monitor.poll() is None:

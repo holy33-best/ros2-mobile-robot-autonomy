@@ -17,10 +17,10 @@ from rclpy.qos import QoSProfile, ReliabilityPolicy
 
 
 # This python script will be the main control script later.
-class MarkerGuidedController(Node):
+class Practical2(Node):
 
     def __init__(self):
-        super().__init__('marker_guided_controller')
+        super().__init__('practical_3_node')
         
         self.random_walk = RandomWalk()
         self.wall_following = WallFollowing()
@@ -97,7 +97,7 @@ class MarkerGuidedController(Node):
 
         
     def quat_to_euler(self, q):
-        # Helper for converting the odometry quaternion to yaw
+        # Helper function from Practical 1 for angle orientation
         yaw = math.atan2(2.0 * (q.w * q.z + q.x * q.y), 1 - 2 * (q.y**2 + q.z**2))
         return yaw
     
@@ -244,7 +244,7 @@ class MarkerGuidedController(Node):
         # Detection logs 
         if marker_id != self.last_marker_id:
             if marker_id is not None:
-                self.get_logger().info(f"Received marker {marker_id} at {marker_distance:.2f} m")
+                self.get_logger().info(f"Practical 3 received marker {marker_id} at {marker_distance:.2f} m")
             self.last_marker_id = marker_id
 
         # Three-second cooldown after each successfully completed instruction.
@@ -423,7 +423,7 @@ class MarkerGuidedController(Node):
 def main(args=None):
     rclpy.init(args=args)
 
-    mt = MarkerGuidedController()
+    mt = Practical2()
 
     rclpy.spin(mt)
 
