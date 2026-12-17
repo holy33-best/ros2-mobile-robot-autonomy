@@ -1,6 +1,6 @@
-# Reactive Behaviours
+# LiDAR Reactive Navigation
 
-**Goal:** let the robot explore safely using three reactive behaviours driven by LiDAR (`LaserScan`) data, combined by a finite state machine.
+**Goal:** let the robot explore safely using three reactive behaviors driven by LiDAR (`LaserScan`) data, combined by a finite state machine.
 
 | File | Behaviour |
 |------|-----------|

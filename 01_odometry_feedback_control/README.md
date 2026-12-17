@@ -1,4 +1,6 @@
-# Motion Control
+# Odometry Feedback Control
+
+<img src="../media/real_robot_square.gif" width="280" align="right" alt="Real-robot demo">
 
 **Goal:** drive the TurtleBot3 along a square with 1 m sides, first with open-loop control and then with closed-loop control.
 
