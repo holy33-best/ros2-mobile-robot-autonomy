@@ -13,7 +13,6 @@ Planned responsibilities:
 
 We have seen that the robot is too fat to go to zone 3 directly.
 But here's an interestesting an idea. Since robot is too fat to go to zone 3, perhaps it could simply peer into the hole in the wall? 
-- Cris
 """
 
 import math
@@ -729,7 +728,6 @@ class Exploration_V1:
     """
     This works and is easy to implemendt, but its fixed nature limits its coverage.
     During testing, I can see that it might not scan the treasure should the viewpoint be covered my an object. (Zone 7 Vision 2)
-    - Cris
     """
     def __init__(self):
         self.zones = [

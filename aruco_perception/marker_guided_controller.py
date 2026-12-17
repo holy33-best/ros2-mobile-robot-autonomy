@@ -17,10 +17,10 @@ from rclpy.qos import QoSProfile, ReliabilityPolicy
 
 
 # This python script will be the main control script later.
-class Practical2(Node):
+class MarkerGuidedController(Node):
 
     def __init__(self):
-        super().__init__('practical_3_node')
+        super().__init__('marker_guided_controller')
         
         self.random_walk = RandomWalk()
         self.wall_following = WallFollowing()
@@ -97,7 +97,7 @@ class Practical2(Node):
 
         
     def quat_to_euler(self, q):
-        # Helper function from Practical 1 for angle orientation
+        # Helper for converting the odometry quaternion to yaw
         yaw = math.atan2(2.0 * (q.w * q.z + q.x * q.y), 1 - 2 * (q.y**2 + q.z**2))
         return yaw
     
@@ -125,15 +125,14 @@ class Practical2(Node):
         # Approach and turn are managed by timer_callback().
         if self.state in ("marker_approach", "marker_turn", "exit"):
             return
-        confirmed_marker = self.confirm_marker() #edit by Myo
-
+        confirmed_marker = self.confirm_marker()
         # Keep the existing obstacle avoidance hysteresis.
         if self.state == "obstacle_avoidance" and front_distance < 0.6:
             new_state = "obstacle_avoidance"
         elif front_distance < 0.4:
             new_state = "obstacle_avoidance"
 
-        # edit by Myo: If a marker is confirmed and the marker detection is not locked, transition to marker_approach state.
+        # If a marker is confirmed and the marker detection is not locked, transition to marker_approach state.
         elif confirmed_marker is not None and not self.marker_locked:
             new_state = "marker_approach"
             self.active_marker_id = confirmed_marker
@@ -167,7 +166,7 @@ class Practical2(Node):
         )
 
 
-    #edit by Myo
+
     def confirm_marker(self):
         # Return an ID only if the same marker, roughly in front of the robot,
         # has been seen on several ticks in a row.
@@ -197,7 +196,7 @@ class Practical2(Node):
         return None
     
     
-    # edit by Myo: Add a log for the confirmed marker ID if it exists.
+    # Add a log for the confirmed marker ID if it exists.
     def lock_marker_detection(self):
     # Helper function to lock all marker instructions temporarily, not a particular ID.
         if self.active_marker_id is not None:
@@ -244,7 +243,7 @@ class Practical2(Node):
         # Detection logs 
         if marker_id != self.last_marker_id:
             if marker_id is not None:
-                self.get_logger().info(f"Practical 3 received marker {marker_id} at {marker_distance:.2f} m")
+                self.get_logger().info(f"Received marker {marker_id} at {marker_distance:.2f} m")
             self.last_marker_id = marker_id
 
         # Three-second cooldown after each successfully completed instruction.
@@ -259,7 +258,7 @@ class Practical2(Node):
 
         # Priority 1: Marker Approach
         if self.state == "marker_approach":
-            #  edit by Myo: Follow only the marker we committed to, not whichever is closest
+            # Follow only the marker we committed to, not whichever is closest
             now_s = self.get_clock().now().nanoseconds / 1e9
             target = self.vision.markers.get(self.active_marker_id)
             if target is not None:
@@ -277,7 +276,7 @@ class Practical2(Node):
                 f"Status: {status}"
             )
 
-            # edit by Myo: If the robot is waiting for the marker to appear, and it has been waiting for more than 3 seconds, give up and return to random walk.
+            # If the robot is waiting for the marker to appear, and it has been waiting for more than 3 seconds, give up and return to random walk.
             if status == "waiting":
                 if self.waiting_since is None:
                     self.waiting_since = now_s
@@ -299,7 +298,7 @@ class Practical2(Node):
                 self.state = "random_walk"
 
 
-            elif status == "reached": #edit by Myo
+            elif status == "reached":
                 self.get_logger().info(f"Reached marker {self.active_marker_id}")
 
                 # Marker 4: Seppuku
@@ -423,7 +422,7 @@ class Practical2(Node):
 def main(args=None):
     rclpy.init(args=args)
 
-    mt = Practical2()
+    mt = MarkerGuidedController()
 
     rclpy.spin(mt)
 

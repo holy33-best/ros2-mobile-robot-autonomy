@@ -6,8 +6,6 @@
 #   hunt.step()    every control tick while busy; it returns True when it is finished
 #
 # It uses Navigation only through is_available / send_goal / status / cancel_goal.
-#
-# - Myo
 
 import math
 

@@ -2,7 +2,7 @@
 
 import math
 
-# practical_4.py
+# treasure_hunt_node.py
 # Mission configuration and primary behavioural parameters
 
 class MissionConfig:

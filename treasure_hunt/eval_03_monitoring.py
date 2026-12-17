@@ -24,7 +24,7 @@ from std_msgs.msg import String
 class Monitor(Node):
 
     def __init__(self, folder):
-        super().__init__('p4_monitor')
+        super().__init__('treasure_hunt_monitor')
 
         # Evaluation directory.
         self.folder = Path(folder)

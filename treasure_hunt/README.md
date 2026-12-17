@@ -1,10 +1,10 @@
-# Practical 4: Treasure Hunt
+# Autonomous Treasure Hunt
 
 **Goal:** within 5 minutes, autonomously explore an arena, detect treasures marked with ArUco **ID 10**, transform their positions into the map frame with **TF2**, navigate with **Nav2** to stop **0.5 m** from each one, report it as an **RViz2 marker**, and never approach or report the same treasure twice, all without collisions and without hard-coded treasure locations.
 
 | File | Responsibility |
 |------|----------------|
-| `practical_4.py` | Main node: mission state machine, 300 s limit, RViz2 markers |
+| `treasure_hunt_node.py` | Main node: mission state machine, 300 s limit, RViz2 markers |
 | `configuration.py` | Tunable parameters (angle/range limits, timeouts, approach distance, sweep speed) |
 | `exploration.py` | Zone-based exploration: scores viewpoints by visible unobserved cells (ray casting) minus travel cost; observes unreachable rooms through openings |
 | `navigation.py` | Asynchronous Nav2 `NavigateToPose` action client |
@@ -18,5 +18,5 @@
 **How to run:**
 ```bash
 ros2 launch turtlebot3_navigation2 navigation2.launch.py use_sim_time:=True map:=<path/to/map.yaml>
-ros2 run practical_4 practical_4
+ros2 run treasure_hunt treasure_hunt
 ```

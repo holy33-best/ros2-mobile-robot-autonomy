@@ -4,7 +4,7 @@ import matplotlib.pyplot as plt
 from rclpy.serialization import deserialize_message
 from geometry_msgs.msg import Twist
 
-BAG_PATH = "/home/ros2_ws/src/practical_3/bag_files/R2"
+BAG_PATH = "/home/ros2_ws/src/aruco_perception/bag_files/R2"
 
 reader = rosbag2_py.SequentialReader()
 

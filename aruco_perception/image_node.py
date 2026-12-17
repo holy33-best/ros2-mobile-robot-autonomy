@@ -91,7 +91,7 @@ class ImageSubscriber(Node):
         cv2.waitKey(1)
     
     
-# Camera detection helper for the main Practical 3 node
+# Camera detection helper for the marker-guided controller
 class ArucoVision:
     def __init__(self, node):
         self.node = node
@@ -123,8 +123,7 @@ class ArucoVision:
         self.marker_id = None
         self.marker_distance = None
         self.marker_x = None
-        self.markers = {}  # id -> (distance, x) # edit by Myo
-        
+        self.markers = {}  # id -> (distance, x)
         # Process images every 0.2 seconds
         self.timer = node.create_timer(0.2, self.timer_callback)
 
@@ -154,8 +153,7 @@ class ArucoVision:
         self.marker_id = None
         self.marker_distance = None
         self.marker_x = None
-        self.markers = {} #edit by Myo
-
+        self.markers = {}
         if self.image is None or self.camera_matrix is None:
             return
 

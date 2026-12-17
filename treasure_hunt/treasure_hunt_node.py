@@ -43,10 +43,10 @@ APPROACH_DIST = 0.5
 
 EXPLORATION_TIMEOUT = 20.0 # So that it doesn't get stuck trying to get to a hard viewpoint
 
-class Practical4(Node):
+class TreasureHuntController(Node):
 
     def __init__(self):
-        super().__init__('practical_4')
+        super().__init__('treasure_hunt')
 
         # Navigation and mission state.
         self.navigation = Navigation(self)
@@ -117,7 +117,7 @@ class Practical4(Node):
         self.telemetry = Telemetry(self)
         self.telemetry_timer = self.create_timer(0.5, self.telemetry.publish)
 
-        self.get_logger().info("Practical 4 controller initialised.")
+        self.get_logger().info("Treasure hunt controller initialised.")
         
     def get_configuration(self):
         exploration_parameters = [
@@ -422,7 +422,7 @@ from rclpy.signals import SignalHandlerOptions
 def main(args=None):
     rclpy.init(args=args, signal_handler_options=SignalHandlerOptions.NO)
 
-    mt = Practical4()
+    mt = TreasureHuntController()
     stop_requested = False
 
     def request_stop(signum, frame):
